@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de Negocio B2B</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=600;700;900&family=Inter:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0A1628;
+            position: relative;
+            overflow: visible;
+            font-family: 'Inter', sans-serif;
+            padding: 50px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Blueprint grid overlay */
+        .blueprint-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            flex: 1;
+        }
+        
+        /* Title */
+        .slide-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #00D9FF;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid #6C63FF;
+            padding-left: 20px;
+        }
+        
+        /* Main content grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            gap: 40px;
+            flex: 1;
+            min-height: 350px;
+        }
+        
+        /* Left: B2B Flow */
+        .b2b-flow {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 20px;
+        }
+        
+        .flow-node {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(0, 217, 255, 0.05));
+            border: 2px solid rgba(0, 217, 255, 0.4);
+            padding: 20px 24px;
+            position: relative;
+        }
+        
+        .flow-node::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 20px;
+            height: 20px;
+            border-top: 2px solid #6C63FF;
+            border-left: 2px solid #6C63FF;
+        }
+        
+        .flow-node::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            border-bottom: 2px solid #6C63FF;
+            border-right: 2px solid #6C63FF;
+        }
+        
+        .flow-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #00FFA3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .flow-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00D9FF;
+            margin-bottom: 6px;
+        }
+        
+        .flow-desc {
+            font-size: 14px;
+            color: #E8F1F5;
+            line-height: 1.5;
+        }
+        
+        /* Connector arrow */
+        .flow-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+            position: relative;
+        }
+        
+        .flow-connector::before {
+            content: '';
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #00D9FF, #6C63FF);
+        }
+        
+        .flow-connector::after {
+            content: '▼';
+            position: absolute;
+            bottom: -8px;
+            color: #6C63FF;
+            font-size: 16px;
+        }
+        
+        /* Right: Image + Info */
+        .visual-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .image-container {
+            flex: 1;
+            position: relative;
+            border: 3px solid rgba(0, 217, 255, 0.3);
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.6), rgba(26, 39, 68, 0.4));
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .image-container::before,
+        .image-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #6C63FF;
+        }
+        
+        .image-container::before {
+            top: -2px;
+            right: -2px;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .image-container::after {
+            bottom: -2px;
+            left: -2px;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .business-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-annotation {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(10, 22, 40, 0.95);
+            border: 1px solid #00D9FF;
+            padding: 6px 12px;
+            font-family: 'Orbitron', monospace;
+            font-size: 10px;
+            color: #00FFA3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Bottom: Key benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: auto;
+        }
+        
+        .benefit-box {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.08), transparent);
+            border-top: 2px solid #00FFA3;
+            padding: 14px 16px;
+            text-align: center;
+        }
+        
+        .benefit-icon {
+            font-size: 24px;
+            color: #00D9FF;
+            margin-bottom: 6px;
+        }
+        
+        .benefit-text {
+            font-size: 13px;
+            color: #E8F1F5;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        /* Corner accent */
+        .corner-accent {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-top: 3px solid #6C63FF;
+            border-right: 3px solid #6C63FF;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="blueprint-grid"></div>
+        <div class="corner-accent"></div>
+        
+        <div class="content-wrapper">
+            <h1 class="slide-title">Modelo de renta permite a distribuidores escalar sin inversión</h1>
+            
+            <div class="main-content">
+                <!-- Left: B2B Flow -->
+                <div class="b2b-flow">
+                    <div class="flow-node">
+                        <div class="flow-label">Proveedor</div>
+                        <div class="flow-title">Nosotros</div>
+                        <div class="flow-desc">Plataforma MDM completa lista para desplegar</div>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-node">
+                        <div class="flow-label">Partner</div>
+                        <div class="flow-title">Distribuidor</div>
+                        <div class="flow-desc">Revende con su marca, gestiona múltiples clientes</div>
+                    </div>
+                    
+                    <div class="flow-connector"></div>
+                    
+                    <div class="flow-node">
+                        <div class="flow-label">End User</div>
+                        <div class="flow-title">Cliente Final</div>
+                        <div class="flow-desc">Empresas con flotas de 10-10,000 dispositivos</div>
+                    </div>
+                </div>
+                
+                <!-- Right: Visual -->
+                <div class="visual-section">
+                    <div class="image-container">
+                        <img src="images/ERvmt5R84Bof.webp" alt="Business Team" class="business-image">
+                        <div class="image-annotation">B2B Partnership</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom: Key Benefits -->
+            <div class="benefits-grid">
+                <div class="benefit-box">
+                    <div class="benefit-icon">🏷️</div>
+                    <div class="benefit-text">White-label<br>Personalizable</div>
+                </div>
+                
+                <div class="benefit-box">
+                    <div class="benefit-icon">🔒</div>
+                    <div class="benefit-text">DB Aislada<br>por Cliente</div>
+                </div>
+                
+                <div class="benefit-box">
+                    <div class="benefit-icon">⚡</div>
+                    <div class="benefit-text">Sin Desarrollo<br>Listo para Usar</div>
+                </div>
+                
+                <div class="benefit-box">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-text">Escala 10-10K<br>Dispositivos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

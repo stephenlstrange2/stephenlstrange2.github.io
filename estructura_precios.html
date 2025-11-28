@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura de Precios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=600;700;900&family=Inter:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0A1628;
+            position: relative;
+            overflow: visible;
+            font-family: 'Inter', sans-serif;
+            padding: 35px 60px;
+        }
+        
+        /* Blueprint grid overlay */
+        .blueprint-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 630px;
+        }
+        
+        /* Title */
+        .slide-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #00D9FF;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid #6C63FF;
+            padding-left: 20px;
+        }
+        
+        /* Pricing table */
+        .pricing-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(0, 217, 255, 0.03));
+        }
+        
+        .pricing-table thead {
+            background: linear-gradient(90deg, rgba(0, 217, 255, 0.15), rgba(108, 99, 255, 0.15));
+        }
+        
+        .pricing-table th {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #00D9FF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+        }
+        
+        .pricing-table td {
+            padding: 12px 16px;
+            color: #E8F1F5;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+            line-height: 1.5;
+        }
+        
+        .pricing-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-table .price-col {
+            font-family: 'Orbitron', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            color: #00FFA3;
+            text-shadow: 0 0 15px rgba(0, 255, 163, 0.3);
+        }
+        
+        .pricing-table .concept-col {
+            font-weight: 600;
+            color: #E8F1F5;
+        }
+        
+        .pricing-table .notes-col {
+            color: rgba(232, 241, 245, 0.8);
+            font-size: 14px;
+        }
+        
+        /* Examples section */
+        .examples-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .section-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #00D9FF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-left: 12px;
+            border-left: 3px solid #6C63FF;
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .example-card {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(0, 217, 255, 0.05));
+            border: 2px solid rgba(0, 217, 255, 0.25);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+        
+        .example-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 30px;
+            height: 30px;
+            border-top: 2px solid #6C63FF;
+            border-right: 2px solid #6C63FF;
+        }
+        
+        .example-devices {
+            font-family: 'Orbitron', monospace;
+            font-size: 32px;
+            font-weight: 900;
+            color: #00D9FF;
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+            line-height: 1;
+        }
+        
+        .example-label {
+            font-size: 13px;
+            color: rgba(232, 241, 245, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .example-calc {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 6px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+        }
+        
+        .calc-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #E8F1F5;
+        }
+        
+        .calc-line .label {
+            color: rgba(232, 241, 245, 0.8);
+        }
+        
+        .calc-line .value {
+            font-family: 'Orbitron', monospace;
+            font-weight: 600;
+            color: #00FFA3;
+        }
+        
+        .example-total {
+            margin-top: 6px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(0, 217, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .total-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #E8F1F5;
+            text-transform: uppercase;
+        }
+        
+        .total-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 24px;
+            font-weight: 900;
+            color: #00FFA3;
+            text-shadow: 0 0 15px rgba(0, 255, 163, 0.4);
+        }
+        
+        /* Footer note */
+        .footer-note {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.12), transparent);
+            border-left: 3px solid #6C63FF;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: #E8F1F5;
+            line-height: 1.5;
+        }
+        
+        .footer-note strong {
+            color: #00FFA3;
+            font-weight: 600;
+        }
+        
+        /* Corner accent */
+        .corner-accent {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-top: 3px solid #6C63FF;
+            border-right: 3px solid #6C63FF;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="blueprint-grid"></div>
+        <div class="corner-accent"></div>
+        
+        <div class="content-wrapper">
+            <h1 class="slide-title">Pricing transparente y escalable: $5 USD/dispositivo/mes con costos predecibles</h1>
+            
+            <!-- Pricing Table -->
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th class="concept-col">Concepto</th>
+                        <th class="price-col">Precio</th>
+                        <th class="notes-col">Notas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="concept-col">Renta por dispositivo</td>
+                        <td class="price-col">$10 USD/mes</td>
+                        <td class="notes-col">Facturación mensual por dispositivo activo</td>
+                    </tr>
+                    <tr>
+                        <td class="concept-col">Base de datos dedicada</td>
+                        <td class="price-col">$300 USD/año</td>
+                        <td class="notes-col">Por cada 1000 dispositivos · Instancia PostgreSQL aislada en Neon</td>
+                    </tr>
+                    <tr>
+                        <td class="concept-col">Soporte técnico</td>
+                        <td class="price-col">$30 USD/hora</td>
+                        <td class="notes-col">Troubleshooting, configuración, consultoría</td>
+                    </tr>
+                    <tr>
+                        <td class="concept-col">Onboarding inicial</td>
+                        <td class="price-col">Incluido</td>
+                        <td class="notes-col">Setup de primera instancia + capacitación (2-3 horas)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- Examples -->
+            <div class="examples-section">
+                <div class="section-label">Ejemplos de Costos para Distribuidor</div>
+                
+                <div class="examples-grid">
+                    <!-- Example 1: 100 devices -->
+                    <div class="example-card">
+                        <div class="example-devices">100</div>
+                        <div class="example-label">Dispositivos</div>
+                        
+                        <div class="example-calc">
+                            <div class="calc-line">
+                                <span class="label">Mensual:</span>
+                                <span class="value">$1,000</span>
+                            </div>
+                            <div class="calc-line">
+                                <span class="label">DB/año:</span>
+                                <span class="value">$30</span>
+                            </div>
+                        </div>
+                        
+                        <div class="example-total">
+                            <span class="total-label">Total/Año</span>
+                            <span class="total-value">$12,030</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Example 2: 500 devices -->
+                    <div class="example-card">
+                        <div class="example-devices">500</div>
+                        <div class="example-label">Dispositivos</div>
+                        
+                        <div class="example-calc">
+                            <div class="calc-line">
+                                <span class="label">Mensual:</span>
+                                <span class="value">$5,000</span>
+                            </div>
+                            <div class="calc-line">
+                                <span class="label">DB/año:</span>
+                                <span class="value">$150</span>
+                            </div>
+                        </div>
+                        
+                        <div class="example-total">
+                            <span class="total-label">Total/Año</span>
+                            <span class="total-value">$60,150</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Example 3: 2000 devices -->
+                    <div class="example-card">
+                        <div class="example-devices">2,000</div>
+                        <div class="example-label">Dispositivos</div>
+                        
+                        <div class="example-calc">
+                            <div class="calc-line">
+                                <span class="label">Mensual:</span>
+                                <span class="value">$20,000</span>
+                            </div>
+                            <div class="calc-line">
+                                <span class="label">DB/año:</span>
+                                <span class="value">$600</span>
+                            </div>
+                        </div>
+                        
+                        <div class="example-total">
+                            <span class="total-label">Total/Año</span>
+                            <span class="total-value">$240,600</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer note -->
+            <div class="footer-note">
+                <strong>Modelo de facturación:</strong> Mensual · Sin contratos anuales · Precios transparentes y escalables
+            </div>
+        </div>
+    </div>
+</body>
+</html>

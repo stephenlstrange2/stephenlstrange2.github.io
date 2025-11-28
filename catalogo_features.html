@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Features</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=600;700;900&family=Inter:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0A1628;
+            position: relative;
+            overflow: visible;
+            font-family: 'Inter', sans-serif;
+            padding: 35px 60px;
+        }
+        
+        .blueprint-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 630px;
+        }
+        
+        .slide-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #00D9FF;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid #6C63FF;
+            padding-left: 20px;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 50px;
+            flex: 1;
+        }
+        
+        /* Features table */
+        .features-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .features-table {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .feature-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            padding: 11px 18px;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+            align-items: center;
+        }
+        
+        .feature-row:first-child {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.15), transparent);
+            border-bottom: 2px solid #6C63FF;
+        }
+        
+        .feature-row:nth-child(even) {
+            background: rgba(108, 99, 255, 0.03);
+        }
+        
+        .feature-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .feature-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #E8F1F5;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .feature-desc {
+            font-size: 13px;
+            color: rgba(232, 241, 245, 0.7);
+            line-height: 1.4;
+        }
+        
+        .feature-price {
+            font-family: 'Orbitron', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            color: #00D9FF;
+            text-align: right;
+            white-space: nowrap;
+        }
+        
+        .header-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #6C63FF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .pricing-note {
+            background: linear-gradient(90deg, rgba(0, 255, 163, 0.1), transparent);
+            border-left: 3px solid #00FFA3;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #E8F1F5;
+            line-height: 1.5;
+        }
+        
+        .pricing-note strong {
+            color: #00FFA3;
+            font-weight: 600;
+        }
+        
+        /* Visual section */
+        .visual-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .dashboard-container {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(0, 217, 255, 0.3);
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.8), rgba(26, 39, 68, 0.6));
+            padding: 16px;
+        }
+        
+        .dashboard-container::before,
+        .dashboard-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #6C63FF;
+        }
+        
+        .dashboard-container::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .dashboard-container::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .dashboard-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            max-height: 340px;
+        }
+        
+        .annotation-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(10, 22, 40, 0.95);
+            border: 1px solid #00FFA3;
+            padding: 8px 14px;
+            font-family: 'Orbitron', monospace;
+            font-size: 11px;
+            color: #00FFA3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .feature-highlight {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.12), transparent);
+            border-left: 3px solid #6C63FF;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #E8F1F5;
+            line-height: 1.5;
+        }
+        
+        .corner-accent {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-top: 3px solid #6C63FF;
+            border-right: 3px solid #6C63FF;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="blueprint-grid"></div>
+        <div class="corner-accent"></div>
+        
+        <div class="content-wrapper">
+            <h1 class="slide-title">Módulos opcionales permiten personalización según necesidades del cliente</h1>
+            
+            <div class="main-grid">
+                <!-- Left: Features table -->
+                <div class="features-section">
+                    <div class="features-table">
+                        <div class="feature-row">
+                            <div class="header-label">Feature</div>
+                            <div class="header-label" style="text-align: right;">Precio/mes</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Lectura NFC</div>
+                                <div class="feature-desc">Registro de asistencia por tags NFC, control de acceso</div>
+                            </div>
+                            <div class="feature-price">+$2</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Datos Biométricos</div>
+                                <div class="feature-desc">Autenticación por huella, reconocimiento facial</div>
+                            </div>
+                            <div class="feature-price">+$3</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Track de Archivos</div>
+                                <div class="feature-desc">Monitoreo de documentos, fotos, archivos compartidos</div>
+                            </div>
+                            <div class="feature-price">+$2</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Bloqueo de Apps</div>
+                                <div class="feature-desc">Whitelist/blacklist de aplicaciones, control parental</div>
+                            </div>
+                            <div class="feature-price">+$1.5</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Geofencing</div>
+                                <div class="feature-desc">Alertas al entrar/salir de zonas definidas</div>
+                            </div>
+                            <div class="feature-price">+$2</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Comandos Remotos</div>
+                                <div class="feature-desc">Bloqueo remoto, wipe, forzar ubicación</div>
+                            </div>
+                            <div class="feature-price">+$2.5</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">Reportes Avanzados</div>
+                                <div class="feature-desc">Analytics, dashboards personalizados, exportación</div>
+                            </div>
+                            <div class="feature-price">+$3</div>
+                        </div>
+                        
+                        <div class="feature-row">
+                            <div class="feature-info">
+                                <div class="feature-name">API Pública</div>
+                                <div class="feature-desc">Integración con sistemas del cliente (ERP, CRM)</div>
+                            </div>
+                            <div class="feature-price">+$5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pricing-note">
+                        <strong>Ejemplo:</strong> Cliente con 100 dispositivos + NFC + Geofencing = $10 base + $2 + $2 = $14/dispositivo/mes · Precios finales a tratar según volumen
+                    </div>
+                </div>
+                
+                <!-- Right: Visual -->
+                <div class="visual-section">
+                    <div class="dashboard-container">
+                        <img src="images/tDbVtlKy4tzh.png" alt="Advanced Features Dashboard" class="dashboard-image">
+                        <div class="annotation-overlay">Advanced Analytics</div>
+                    </div>
+                    
+                    <div class="feature-highlight">
+                        Cada feature se activa por dispositivo, permitiendo personalización granular según las necesidades específicas de cada cliente final.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

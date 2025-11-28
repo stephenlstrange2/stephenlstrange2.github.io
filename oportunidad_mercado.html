@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oportunidad de Mercado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=600;700;900&family=Inter:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0A1628;
+            position: relative;
+            overflow: visible;
+            font-family: 'Inter', sans-serif;
+            padding: 50px 70px;
+        }
+        
+        /* Blueprint grid overlay */
+        .blueprint-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            min-height: 620px;
+        }
+        
+        /* Title */
+        .slide-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #00D9FF;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid #6C63FF;
+            padding-left: 20px;
+        }
+        
+        /* Main grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            flex: 1;
+        }
+        
+        /* Left: Metrics */
+        .metrics-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(0, 217, 255, 0.05));
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 25px;
+            height: 25px;
+            border-top: 3px solid #6C63FF;
+            border-left: 3px solid #6C63FF;
+        }
+        
+        .metric-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 42px;
+            font-weight: 900;
+            color: #00FFA3;
+            text-shadow: 0 0 20px rgba(0, 255, 163, 0.4);
+            line-height: 1;
+        }
+        
+        .metric-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #00D9FF;
+            line-height: 1.3;
+        }
+        
+        .metric-sublabel {
+            font-size: 13px;
+            color: rgba(232, 241, 245, 0.7);
+            line-height: 1.4;
+        }
+        
+        /* Right: Visual */
+        .visual-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .chart-container {
+            position: relative;
+            border: 3px solid rgba(0, 217, 255, 0.3);
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.8), rgba(26, 39, 68, 0.6));
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        
+        .chart-container::before,
+        .chart-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 2px solid #6C63FF;
+        }
+        
+        .chart-container::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .chart-container::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .chart-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            max-height: 300px;
+        }
+        
+        .annotation-overlay {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(10, 22, 40, 0.95);
+            border: 1px solid #00FFA3;
+            padding: 8px 14px;
+            font-family: 'Orbitron', monospace;
+            font-size: 11px;
+            color: #00FFA3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .insights-section {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.12), transparent);
+            border-left: 3px solid #6C63FF;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #E8F1F5;
+            line-height: 1.5;
+        }
+        
+        .insight-icon {
+            width: 6px;
+            height: 6px;
+            background: #00FFA3;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+        
+        /* Footer note */
+        .footer-note {
+            background: linear-gradient(90deg, rgba(0, 217, 255, 0.1), transparent);
+            border-left: 3px solid #00D9FF;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: rgba(232, 241, 245, 0.9);
+            line-height: 1.5;
+            margin-top: auto;
+        }
+        
+        .footer-note strong {
+            color: #00D9FF;
+            font-weight: 600;
+        }
+        
+        /* Corner accent */
+        .corner-accent {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 50px;
+            height: 50px;
+            border-left: 3px solid #6C63FF;
+            border-bottom: 3px solid #6C63FF;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="blueprint-grid"></div>
+        <div class="corner-accent"></div>
+        
+        <div class="content-wrapper">
+            <h1 class="slide-title">El mercado B2B de MDM crece 26% anualmente con demanda de soluciones flexibles</h1>
+            
+            <div class="main-grid">
+                <!-- Left: Metrics -->
+                <div class="metrics-section">
+                    <div class="metric-card">
+                        <div class="metric-value">$7.67B</div>
+                        <div class="metric-label">Mercado Global MDM 2024</div>
+                        <div class="metric-sublabel">Valoración actual del mercado mundial</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-value">26.1%</div>
+                        <div class="metric-label">CAGR Proyectado hasta 2030</div>
+                        <div class="metric-sublabel">Crecimiento anual compuesto</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-value">$4.04B</div>
+                        <div class="metric-label">Mercado GPS Tracking 2024</div>
+                        <div class="metric-sublabel">Segmento de geolocalización</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-value">17.4%</div>
+                        <div class="metric-label">CAGR GPS hasta 2030</div>
+                        <div class="metric-sublabel">Crecimiento del segmento tracking</div>
+                    </div>
+                </div>
+                
+                <!-- Right: Visual -->
+                <div class="visual-section">
+                    <div class="chart-container">
+                        <img src="images/BOcD82gNOwZF.jpg" alt="Market Growth Projection" class="chart-image">
+                        <div class="annotation-overlay">Market Forecast</div>
+                    </div>
+                    
+                    <div class="insights-section">
+                        <div class="insight-item">
+                            <div class="insight-icon"></div>
+                            <span>Mercado fragmentado con alta demanda de soluciones económicas para PyMEs</span>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon"></div>
+                            <span>Adopción acelerada post-pandemia de trabajo remoto y flotas distribuidas</span>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon"></div>
+                            <span>Oportunidad en Latinoamérica con regulaciones de compliance crecientes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer note -->
+            <div class="footer-note">
+                <strong>Fuentes:</strong> Grand View Research 2024 (Mobile Device Management Market Report), Grand View Research 2024 (GPS Tracker Market Report), MarketsandMarkets 2024
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte y Servicios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght=600;700;900&family=Inter:wght=400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0A1628;
+            position: relative;
+            overflow: visible;
+            font-family: 'Inter', sans-serif;
+            padding: 50px 70px;
+        }
+        
+        /* Blueprint grid overlay */
+        .blueprint-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            min-height: 620px;
+        }
+        
+        /* Title */
+        .slide-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #00D9FF;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid #6C63FF;
+            padding-left: 20px;
+        }
+        
+        /* Support tiers grid */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .support-tier {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.06), rgba(0, 217, 255, 0.03));
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+        
+        .support-tier::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 30px;
+            height: 30px;
+            border-top: 3px solid #6C63FF;
+            border-left: 3px solid #6C63FF;
+        }
+        
+        .support-tier.premium {
+            border-color: #00FFA3;
+        }
+        
+        .support-tier.premium::before {
+            border-color: #00FFA3;
+        }
+        
+        .tier-header {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+            padding-bottom: 12px;
+        }
+        
+        .tier-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #00D9FF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .tier-price {
+            font-family: 'Orbitron', monospace;
+            font-size: 28px;
+            font-weight: 900;
+            color: #00FFA3;
+            line-height: 1;
+        }
+        
+        .tier-price-note {
+            font-size: 13px;
+            color: rgba(232, 241, 245, 0.7);
+        }
+        
+        .tier-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #E8F1F5;
+            line-height: 1.4;
+        }
+        
+        .feature-bullet {
+            width: 6px;
+            height: 6px;
+            background: #00FFA3;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+        
+        /* Response times section */
+        .response-section {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.1), transparent);
+            border-left: 4px solid #6C63FF;
+            padding: 20px 24px;
+        }
+        
+        .response-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #00D9FF;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        
+        .response-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        
+        .response-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .response-type {
+            font-size: 13px;
+            color: rgba(232, 241, 245, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .response-time {
+            font-family: 'Orbitron', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            color: #00FFA3;
+            line-height: 1;
+        }
+        
+        /* Corner accent */
+        .corner-accent {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-right: 3px solid #6C63FF;
+            border-bottom: 3px solid #6C63FF;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="blueprint-grid"></div>
+        <div class="corner-accent"></div>
+        
+        <div class="content-wrapper">
+            <h1 class="slide-title">Soporte especializado garantiza éxito del distribuidor</h1>
+            
+            <!-- Support Tiers -->
+            <div class="support-grid">
+                <!-- Standard Support -->
+                <div class="support-tier">
+                    <div class="tier-header">
+                        <div class="tier-name">Estándar</div>
+                        <div class="tier-price">Incluido</div>
+                        <div class="tier-price-note">Sin costo adicional</div>
+                    </div>
+                    <div class="tier-features">
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Documentación técnica completa</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Guías de instalación y configuración</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Actualizaciones automáticas</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Soporte por email (24-48h)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium Support -->
+                <div class="support-tier premium">
+                    <div class="tier-header">
+                        <div class="tier-name">Premium</div>
+                        <div class="tier-price">$30 USD</div>
+                        <div class="tier-price-note">Por hora</div>
+                    </div>
+                    <div class="tier-features">
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Troubleshooting en vivo</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Configuración de features avanzados</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Integración con sistemas del cliente</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Capacitación a equipo técnico</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Personalización de UI (branding)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Development Services -->
+                <div class="support-tier">
+                    <div class="tier-header">
+                        <div class="tier-name">Desarrollo</div>
+                        <div class="tier-price">Cotización</div>
+                        <div class="tier-price-note">Por proyecto</div>
+                    </div>
+                    <div class="tier-features">
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Features custom no en catálogo</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Integraciones complejas (SAP, Oracle)</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Apps white-label con branding</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-bullet"></div>
+                            <span>Migración desde otros MDM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Response Times -->
+            <div class="response-section">
+                <div class="response-title">Tiempos de Respuesta Garantizados</div>
+                <div class="response-grid">
+                    <div class="response-item">
+                        <div class="response-type">Crítico</div>
+                        <div class="response-time">2h</div>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-type">Alto</div>
+                        <div class="response-time">8h</div>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-type">Medio</div>
+                        <div class="response-time">24h</div>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-type">Consultas</div>
+                        <div class="response-time">48h</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
